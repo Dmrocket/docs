@@ -56,7 +56,6 @@ Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/sett
 
 
 
-```
 
 ```
 docs-main
