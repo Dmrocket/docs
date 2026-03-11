@@ -1,0 +1,126 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "DMRocket Help Center",
+  "colors": {
+    "primary": "#533AFE",
+    "light": "#735CFF",
+    "dark": "#3E29C2"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "index",
+              "getting-started/connect-instagram",
+              "getting-started/permissions",
+              "getting-started/first-auto-reply"
+            ]
+          },
+          {
+            "group": "Automations",
+            "pages": [
+              "automations/flow-builder",
+              "automations/icebreakers",
+              "automations/smart-nodes"
+            ]
+          },
+          {
+            "group": "Account & Billing",
+            "pages": [
+              "billing/upgrading-plan",
+              "billing/team-management"
+            ]
+          },
+          {
+            "group": "Privacy & Safety",
+            "pages": [
+              "privacy/meta-compliance",
+              "privacy/is-dmrocket-safe"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/rate-limits",
+              "api-reference/webhooks"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/endpoint/leads"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Main Website",
+          "href": "https://www.dmrocket.co",
+          "icon": "globe"
+        },
+        {
+          "anchor": "Blog",
+          "href": "https://www.dmrocket.co/blog",
+          "icon": "newspaper"
+        },
+        {
+          "anchor": "Contact Support",
+          "href": "https://www.dmrocket.co/contact",
+          "icon": "headset"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@dmrocket.co"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://app.dmrocket.co/login"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/dmrocket",
+      "github": "https://github.com/dmrocket",
+      "linkedin": "https://linkedin.com/company/dmrocket"
+    }
+  }
+}

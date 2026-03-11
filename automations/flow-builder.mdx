@@ -1,0 +1,53 @@
+---
+title: "The Flow Builder"
+description: "Design high-converting, multi-step DM sequences using the DMRocket Flow Engine."
+icon: "diagram-project"
+---
+
+The DMRocket Flow Builder allows you to create visual, multi-step sequences triggered by user actions (like commenting on a Reel or mentioning you in a Story). 
+
+## Global Settings
+
+Before building your sequence, you can apply global behaviors to your automation.
+
+
+
+* **Master A/B Split Test (PRO):** Test entirely different flows against each other. Route 50% of your traffic to Path A and 50% to Path B to see which messaging yields higher conversions.
+* **Initial Typing Delay:** Simulate human behavior by waiting up to 60 seconds before sending the first message. Instagram will display a "typing..." indicator to the user.
+
+## The Opening Message
+
+Every flow begins with an Opening Message. This is your hook.
+
+<Tip>
+  **Use AI to Optimize:** Inside the Opening Message editor, click the wand icon to instantly shorten your text, add emojis, or rewrite it for higher sales conversions.
+</Tip>
+
+### The Required Trigger Button
+If your flow contains multiple steps, your Opening Message **must** contain a Button Text (e.g., "Send me the link"). Meta's API requires the user to click this button to bridge them into the rest of your automated sequence.
+
+## Adding Nodes (Steps)
+
+Nodes are the building blocks of your sequence. You can drag and drop them to reorder your flow at any time.
+
+<CardGroup cols={2}>
+  <Card title="Text Message" icon="align-left">
+    Standard text response. Attach up to 3 URL buttons below the text to drive traffic.
+  </Card>
+  <Card title="Card Message" icon="image">
+    Highly engaging visual format. Combines an image (max 2MB), bold title, subtitle, and buttons.
+  </Card>
+  <Card title="Lead Collection" icon="mail">
+    Standard text request asking the user to type their email or phone number in the chat.
+  </Card>
+  <Card title="Delay" icon="clock">
+    Wait a specific number of minutes before sending a follow-up nudge to unengaged users.
+  </Card>
+</CardGroup>
+
+## Smart Nodes (PRO)
+
+Smart Nodes actively communicate with the Meta API to verify a user's actions before allowing them to proceed.
+
+* **Grow Followers (Gate):** Pauses the automation until the user follows your Instagram page. The flow actively verifies their follow status in real-time.
+* **Smart Email Capture:** Pauses the flow until the user replies with a valid email format, securely saving it to your dashboard.

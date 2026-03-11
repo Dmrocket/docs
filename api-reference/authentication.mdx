@@ -1,0 +1,13 @@
+---
+title: "Authentication"
+description: "Secure your API requests using Bearer tokens."
+---
+
+The DMRocket API uses API keys to authenticate requests. You can view and manage your API keys in the **Settings Dashboard** of your account.
+
+Authentication to the API is performed via HTTP Bearer Auth. Provide your API key as the bearer token value in the `Authorization` header.
+
+<CodeGroup>
+```bash BASH
+curl -X GET [https://api.dmrocket.co/v1/profile](https://api.dmrocket.co/v1/profile) \
+  -H "Authorization: Bearer YOUR_API_KEY"

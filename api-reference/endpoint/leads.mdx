@@ -1,0 +1,21 @@
+---
+title: "Get Leads"
+api: "GET https://api.dmrocket.co/v1/leads"
+description: "Returns a list of leads captured through your automations, sorted by most recent."
+---
+
+### Headers
+<ParamField header="Authorization" type="string" required>
+  Bearer YOUR_API_KEY
+</ParamField>
+
+<RequestExample>
+```javascript JavaScript
+const response = await fetch('[https://api.dmrocket.co/v1/leads](https://api.dmrocket.co/v1/leads)', {
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY'
+  }
+});
+
+const data = await response.json();
+console.log(data);

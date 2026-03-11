@@ -1,0 +1,25 @@
+---
+title: "Webhooks"
+description: "Receive real-time event notifications to your server."
+---
+
+DMRocket can send real-time events to your server. Webhooks are useful for triggering actions in your own system—like syncing a newly captured email directly to your CRM—instantly when an event happens.
+
+
+
+### Supported Events
+* `message.received`: Triggered when a user sends a DM to your connected account.
+* `lead.captured`: Triggered when a user provides their email or phone number via a Smart Lead node.
+* `automation.triggered`: Triggered when a keyword match or post interaction initiates a flow.
+
+### Payload Example
+<CodeGroup>
+```json JSON
+{
+  "event": "message.received",
+  "data": {
+    "sender_id": "123456789",
+    "message": "Send me the price",
+    "timestamp": 1678900000
+  }
+}

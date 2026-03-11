@@ -1,0 +1,16 @@
+---
+title: "Rate Limits"
+description: "Understanding DMRocket's API rate limiting."
+---
+
+To ensure platform stability, the DMRocket API enforces rate limits on all endpoints. We use a sliding window algorithm.
+
+* **Standard Tier:** 100 requests per minute
+* **Enterprise Tier:** 1,000 requests per minute
+
+If you exceed your limit, the API will return a `429 Too Many Requests` status code. 
+
+### Rate Limit Headers
+Every response includes headers detailing your current limit status:
+* `X-RateLimit-Limit`: The maximum number of requests permitted per minute.
+* `X-RateLimit-Remaining`: The number of requests remaining in the current window.
