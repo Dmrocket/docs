@@ -1,58 +1,59 @@
-# Mintlify Starter Kit
+# DMRocket Mintlify Zoom documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+## Changed documentation files
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+- `integrations/zoom-booking.mdx` — complete Zoom Booking documentation for customers, workspace administrators, DMRocket operators, and Zoom Marketplace review.
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+The page now covers:
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+- Connecting and removing Zoom
+- Unique meeting creation, rescheduling, and cancellation
+- Exact non-admin Zoom scopes
+- Data handling and deletion requests
+- Correct OAuth callback and secure state flow
+- Development credential and “Application not found” troubleshooting
+- Why Zoom Local Test → Add App must not be used for the DMRocket end-to-end connection
+- General App selection
+- Access, Surface, Connect, Custom Form, Actions, and Triggers settings
+- Railway variables and migration
+- Marketplace listing URLs and copy
+- EU listing accuracy guidance
+- Technical architecture and security-review guidance
 
-## AI-assisted writing
+## Navigation
 
-Set up your AI coding tool to work with Mintlify:
+The existing navigation entry remains:
 
-```bash
-npx skills add https://mintlify.com/docs
+```json
+{
+  "group": "Integrations",
+  "pages": [
+    "integrations/zoom-booking"
+  ]
+}
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+No navigation change is required when `integrations/zoom-booking` is already present in your Mintlify `docs.json`.
 
-See the [AI tools guides](/ai-tools) for tool-specific setup.
+## Target public URL
 
-## Development
+After publishing on the Mintlify custom domain, the page should resolve to:
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+`https://docs.dmrocket.co/integrations/zoom-booking`
 
-```
-npm i -g mint
-```
+Use this URL in Zoom Marketplace as the **Documentation URL** only after it is publicly reachable without authentication.
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+## Deployment steps
 
-```
-mint dev
-```
+1. Copy `integrations/zoom-booking.mdx` into the matching path in the active Mintlify documentation repository.
+2. Confirm that `integrations/zoom-booking` exists in the Integrations navigation group.
+3. Run the Mintlify preview or validation command used by the documentation repository.
+4. Deploy the documentation site.
+5. Open the final URL in a logged-out browser session and confirm that all legal, support, and configuration links are reachable.
 
-View your local preview at `http://localhost:3000`.
+## Important
 
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Do not publish OAuth client secrets, access tokens, refresh tokens, signed OAuth state values, or Zoom authorization codes in Mintlify, screenshots, support tickets, or review recordings.
 
 
 

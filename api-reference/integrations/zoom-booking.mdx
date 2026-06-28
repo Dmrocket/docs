@@ -1,0 +1,164 @@
+---
+title: "Zoom Booking integration"
+description: "Connect Zoom to DMRocket Booking to create, reschedule, and cancel a unique Zoom meeting for each confirmed appointment."
+icon: "video"
+---
+
+DMRocket Booking can connect to your Zoom account and create a unique Zoom meeting for each confirmed booking. When an appointment is rescheduled or cancelled in DMRocket, DMRocket updates or cancels the corresponding Zoom meeting.
+
+<Info>
+  Zoom authorization must start from DMRocket so the connection is securely linked to the correct DMRocket user, workspace, and booking host.
+</Info>
+
+## Requirements
+
+Before connecting Zoom, make sure that:
+
+- You have an active DMRocket account and access to the relevant workspace.
+- You are allowed to manage booking settings in that workspace.
+- You have a Zoom account that can schedule meetings.
+- Your Zoom administrator allows users to add Marketplace apps. Some organizations require administrator pre-approval.
+
+## Add the Zoom integration
+
+<Steps>
+  <Step title="Open Booking Settings">
+    Sign in to [DMRocket Booking Settings](https://app.dmrocket.co/dashboard/bookings/settings).
+  </Step>
+  <Step title="Create or edit a booking type">
+    Choose an existing booking type or create a new one, then open the meeting or location section.
+  </Step>
+  <Step title="Select Zoom">
+    Select **Zoom** as the meeting provider.
+  </Step>
+  <Step title="Connect your Zoom account">
+    Select **Connect Zoom**. DMRocket redirects you to Zoom using a secure OAuth request.
+  </Step>
+  <Step title="Authorize DMRocket Booking">
+    Review the requested permissions and approve access. Zoom returns you to DMRocket, where the connected account and status are shown.
+  </Step>
+  <Step title="Save the booking type">
+    Review the assigned host, duration, availability, notifications, and other settings, then save the booking type.
+  </Step>
+</Steps>
+
+<Warning>
+  Do not open DMRocket's Zoom callback URL directly and do not use Zoom's generic Local Test authorization button for the normal DMRocket connection flow. Start from **Connect Zoom** inside DMRocket so the required secure OAuth state is included.
+</Warning>
+
+## Permissions requested
+
+DMRocket requests only the Zoom user and meeting permissions needed for the current booking workflow:
+
+| Permission | Why DMRocket uses it |
+| --- | --- |
+| `user:read:user` | Identifies the Zoom account connected by the user and displays the connected organizer. |
+| `meeting:write:meeting` | Creates a unique Zoom meeting when an invitee confirms a booking. |
+| `meeting:update:meeting` | Updates the Zoom meeting when the booking is rescheduled. |
+| `meeting:delete:meeting` | Cancels or deletes the corresponding Zoom meeting when the booking is cancelled. |
+
+DMRocket does not request access to Zoom recordings, transcripts, chat messages, webinars, reports, or unrelated Zoom account data for this integration.
+
+## How the integration works
+
+### Confirmed bookings
+
+When an invitee confirms a booking configured with Zoom, DMRocket:
+
+1. Selects the validated Zoom connection saved for the booking workspace or assigned host.
+2. Creates a new Zoom meeting for that appointment.
+3. Saves the resulting meeting identifier and join URL on the booking.
+4. Adds the joining details to the configured booking confirmation and reminder channels.
+
+Each confirmed booking receives its own provider meeting. DMRocket does not reuse one permanent Zoom link for all appointments.
+
+### Rescheduled bookings
+
+When a booking is rescheduled through DMRocket, DMRocket attempts to update the existing Zoom meeting with the new date, time, duration, and time zone. The booking record remains linked to the same provider meeting unless the provider requires a replacement.
+
+### Cancelled bookings
+
+When a booking is cancelled through DMRocket, DMRocket attempts to cancel or delete the corresponding Zoom meeting and updates the booking status.
+
+### Notification delivery
+
+The customer may receive the Zoom join URL through the notification channels configured by the workspace, such as WhatsApp or email. Delivery depends on the channel connection, approved templates where required, recipient details, and provider availability.
+
+## Configure the integration
+
+Manage the connected Zoom account and booking types from [DMRocket Booking Settings](https://app.dmrocket.co/dashboard/bookings/settings).
+
+From Booking Settings, authorized users can:
+
+- View which Zoom account is connected.
+- Connect or disconnect Zoom.
+- Assign a supported host or organizer.
+- Select Zoom for individual booking types.
+- Configure booking duration, availability, buffers, reminders, and notification channels.
+
+## Disconnect Zoom from DMRocket
+
+<Steps>
+  <Step title="Open Booking Settings">
+    Go to [DMRocket Booking Settings](https://app.dmrocket.co/dashboard/bookings/settings).
+  </Step>
+  <Step title="Open the Zoom connection">
+    Select the connected Zoom provider for the relevant workspace or host.
+  </Step>
+  <Step title="Disconnect">
+    Select **Disconnect** and confirm the action.
+  </Step>
+</Steps>
+
+After disconnection, DMRocket stops creating or updating Zoom meetings through that connection. Booking history and limited provider metadata may remain where needed for customer support, auditing, legal obligations, dispute resolution, or backup retention, as described in the [DMRocket Privacy Policy](https://www.dmrocket.co/legal/privacy).
+
+## Remove DMRocket Booking from Zoom
+
+You can also revoke the integration directly from Zoom:
+
+<Steps>
+  <Step title="Open the Zoom App Marketplace">
+    Sign in to the Zoom App Marketplace with the connected Zoom account.
+  </Step>
+  <Step title="Open your added apps">
+    Go to **Manage** and open **Added Apps**, or search for **DMRocket Booking**.
+  </Step>
+  <Step title="Remove the app">
+    Open DMRocket Booking and select **Remove**. Confirm the removal when prompted.
+  </Step>
+</Steps>
+
+Removing the app revokes Zoom authorization for that connection. DMRocket will no longer be able to create, update, or cancel meetings through the removed Zoom authorization. Existing meetings already created in Zoom may remain in the Zoom account unless they are separately cancelled or deleted.
+
+## Data deletion
+
+To request deletion of Zoom-related data associated with your DMRocket account, email [support@dmrocket.co](mailto:support@dmrocket.co) with the subject **Data Deletion Request**. Include the email address associated with your DMRocket account, the workspace name, and the connected Zoom account you want removed.
+
+For more information, review:
+
+- [Privacy Policy](https://www.dmrocket.co/legal/privacy)
+- [Terms of Service](https://www.dmrocket.co/legal/terms)
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Zoom says Application not found">
+    Confirm that DMRocket is using the correct Zoom client ID for the current app environment and that the Zoom app has not been removed or deactivated. Retry the connection from DMRocket after the backend configuration is updated.
+  </Accordion>
+  <Accordion title="The callback says Missing meeting-provider OAuth state">
+    The authorization did not start from DMRocket or the secure connection attempt expired. Return to Booking Settings and select **Connect Zoom** again. Do not open the callback URL directly.
+  </Accordion>
+  <Accordion title="My organization requires administrator approval">
+    Ask your Zoom account administrator to pre-approve DMRocket Booking in the Zoom App Marketplace, then retry the connection.
+  </Accordion>
+  <Accordion title="The booking was confirmed but the meeting was not created">
+    Check that the Zoom connection still shows as connected, the assigned host uses the expected Zoom account, and the host account can schedule meetings. Then review the booking's delivery or provider error status in DMRocket.
+  </Accordion>
+  <Accordion title="The customer did not receive the join link">
+    Confirm that the meeting was created successfully and that the selected WhatsApp or email notification channel is active. Verify the customer's contact details and any required approved messaging template.
+  </Accordion>
+</AccordionGroup>
+
+## Support
+
+For help with the integration, contact [support@dmrocket.co](mailto:support@dmrocket.co) or use the [DMRocket contact page](https://www.dmrocket.co/company/contact).
